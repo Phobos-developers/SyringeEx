@@ -1414,6 +1414,15 @@ void SyringeDebugger::FindDLLs()
         {
             std::string_view const fn(file->cFileName);
 
+            // Win32 wildcards also match 8.3 aliases (e.g. a .dlli file can
+            // have a .DLL alias). Check the long name for automatic discovery;
+            // explicit -i selections may intentionally use other extensions.
+            if (bAutoScanDLLs && (fn.size() < 4
+                || _stricmp(fn.data() + fn.size() - 4, ".dll") != 0))
+            {
+                continue;
+            }
+
             // Log::WriteLine(
             //	__FUNCTION__ ": Potential DLL: \"%.*s\"", printable(fn));
 
