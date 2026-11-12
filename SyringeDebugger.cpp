@@ -2,6 +2,7 @@
 
 #include "CRC32.h"
 #include "FindFile.h"
+#include "FileNamePattern.h"
 #include "Handle.h"
 #include "Log.h"
 #include "Support.h"
@@ -17,7 +18,6 @@
 #include <vector>
 
 #include <DbgHelp.h>
-#include <Shlwapi.h>
 
 using namespace std;
 
@@ -1411,13 +1411,13 @@ void SyringeDebugger::FindDLLs()
     {
         Log::WriteLine(__FUNCTION__ ": Searching for DLLs matching \"%s\"...", dll.c_str());
 
+        FileNamePattern const pattern(dll.c_str());
         for (auto file = FindFile(dll.c_str()); file; ++file)
         {
             std::string_view const fn(file->cFileName);
 
             // Reject matches that only come from an 8.3 alias.
-            if (PathMatchSpecExA(file->cFileName, PathFindFileNameA(dll.c_str()),
-                PMSF_NORMAL | PMSF_DONT_STRIP_SPACES) != S_OK)
+            if (!pattern.Matches(file->cFileName))
             {
                 continue;
             }
