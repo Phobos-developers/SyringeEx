@@ -38,7 +38,7 @@ syringe.exe game.exe --args="-CD. -SPAWN"
 
 ### DLL Injection Behavior
 
-By default, Syringe injects **all compatible DLLs** found in the directory.
+By default, Syringe injects **all compatible DLLs** found in the directory whose long filenames end in `.dll` (case insensitive). Renaming a DLL to `.dlli`, `.dllbak`, or another extension excludes it from automatic discovery, even when its Windows 8.3 short name still ends in `.DLL`.
 
 To load only specific DLLs, use one or more instances of:
 
@@ -52,7 +52,7 @@ Example:
 syringe.exe game.exe -i=ExtensionA.dll -i=ExtensionB.dll
 ```
 
-When at least one `-i=` option is present, **only the specified DLLs** are injected.
+When at least one `-i=` option is present, **only the specified DLLs** are injected. Selections can use exact filenames or Win32 wildcard patterns, including other filename extensions. Every selection is checked against the long filename, so `-i=*.dll` also excludes `.dlli` and `.dll+` files that only match through an 8.3 alias. Use their long names or a matching pattern to select them explicitly.
 
 ### Debugger Detach and Process Lifetime
 
