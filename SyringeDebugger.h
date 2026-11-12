@@ -79,7 +79,6 @@ public:
 
         if (dlls.empty())
         {
-            bAutoScanDLLs = true;
             dlls.emplace_back("*.dll");
         }
 
@@ -244,7 +243,6 @@ private:
     bool bDetachWhenDone{ false };
     bool bWaitForProcessEnd{ true };
     bool bHandshakes{ false };
-    bool bAutoScanDLLs{ false };
 
     bool bDLLsLoaded{ false };
     bool bHooksCreated{ false };

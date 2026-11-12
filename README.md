@@ -52,7 +52,7 @@ Example:
 syringe.exe game.exe -i=ExtensionA.dll -i=ExtensionB.dll
 ```
 
-When at least one `-i=` option is present, **only the specified DLLs** are injected. Explicit `-i=` selections can use other filename extensions.
+When at least one `-i=` option is present, **only the specified DLLs** are injected. Selections can use exact filenames or wildcard patterns, including other filename extensions. Every selection is checked against the long filename, so `-i=*.dll` also excludes `.dlli` and `.dll+` files that only match through an 8.3 alias. Use their long names or a matching pattern to select them explicitly.
 
 ### Debugger Detach and Process Lifetime
 

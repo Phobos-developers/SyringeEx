@@ -17,6 +17,7 @@
 #include <vector>
 
 #include <DbgHelp.h>
+#include <Shlwapi.h>
 
 using namespace std;
 
@@ -1414,11 +1415,9 @@ void SyringeDebugger::FindDLLs()
         {
             std::string_view const fn(file->cFileName);
 
-            // Win32 wildcards also match 8.3 aliases (e.g. a .dlli file can
-            // have a .DLL alias). Check the long name for automatic discovery;
-            // explicit -i selections may intentionally use other extensions.
-            if (bAutoScanDLLs && (fn.size() < 4
-                || _stricmp(fn.data() + fn.size() - 4, ".dll") != 0))
+            // Reject matches that only come from an 8.3 alias.
+            if (PathMatchSpecExA(file->cFileName, PathFindFileNameA(dll.c_str()),
+                PMSF_NORMAL | PMSF_DONT_STRIP_SPACES) != S_OK)
             {
                 continue;
             }
